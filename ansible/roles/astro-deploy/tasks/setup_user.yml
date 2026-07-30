@@ -1,0 +1,41 @@
+---
+- name: Создать группу deploy
+  group:
+    name: deploy
+    state: present
+
+- name: Создать пользователя deploy
+  user:
+    name: deploy
+    group: deploy
+    shell: /bin/bash
+    home: /home/deploy
+    create_home: yes
+
+- name: Добавить deploy в группу sudo
+  user:
+    name: deploy
+    groups: sudo
+    append: yes
+
+- name: Настроить sudo без пароля для deploy
+  copy:
+    content: "deploy ALL=(ALL) NOPASSWD:ALL\n"
+    dest: /etc/sudoers.d/deploy
+    mode: 0440
+    validate: visudo -cf %s
+
+- name: Проверить наличие локального SSH-ключа
+  stat:
+    path: "{{ deploy_ssh_public_key }}"
+  register: ssh_key_stat
+  run_once: yes
+  delegate_to: localhost
+  become: no
+
+- name: Добавить SSH-ключ для deploy
+  authorized_key:
+    user: deploy
+    key: "{{ lookup('file', deploy_ssh_public_key) }}"
+    state: present
+  when: ssh_key_stat.stat.exists

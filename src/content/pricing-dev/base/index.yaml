@@ -1,0 +1,7 @@
+name: Base
+subtitle: Сайт для бизнеса
+price: 25 000 ₽
+features: "До 5 страниц\nАдаптивная вёрстка\nSEO-база\nФорма обратной связи\nАдминка для контента\nБлог / новости\nSSL + деплой\n1 раунд правок"
+is_recommended: true
+cta_text: Выбрать
+order: 2

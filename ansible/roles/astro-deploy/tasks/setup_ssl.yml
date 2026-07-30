@@ -1,0 +1,46 @@
+---
+- name: Остановить nginx (освободить порт 80 для certbot)
+  systemd:
+    name: nginx
+    state: stopped
+
+- name: Получить SSL-сертификат Let's Encrypt (standalone)
+  command: >
+    certbot certonly --standalone --preferred-challenges http
+    --non-interactive --agree-tos
+    --email {{ ssl_email }}
+    -d {{ domain_name }}
+  args:
+    creates: "/etc/letsencrypt/live/{{ domain_name }}/fullchain.pem"
+
+- name: Запустить nginx
+  systemd:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: Добавить еженедельный cron для обновления сертификатов
+  cron:
+    name: certbot-renew
+    job: "systemctl stop nginx && certbot renew --quiet --no-self-upgrade && systemctl start nginx"
+    hour: "3"
+    minute: "15"
+    weekday: "0"
+
+- name: Остановить nginx для dry-run
+  systemd:
+    name: nginx
+    state: stopped
+
+- name: Проверить обновление (dry-run)
+  command: certbot renew --dry-run
+  changed_when: false
+  register: dry_run
+  failed_when:
+    - dry_run.rc != 0
+    - "'The server will be updated' not in dry_run.stderr"
+
+- name: Запустить nginx
+  systemd:
+    name: nginx
+    state: started

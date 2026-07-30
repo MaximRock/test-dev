@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const examples = [
+	'Обновила текст в hero-секции',
+	'Добавила проект в портфолио: «Цветочный магазин»',
+	'Поменяла цвета: accent → #E07A5F, surface → #F0F0F0',
+	'Добавила тариф «Базовый» в секцию разработки',
+	'Исправила описание в шаге 3 процесса',
+	'Обновила контакты: телефон, Telegram',
+	'Поменяла порядок услуг',
+	'Исправила опечатки в тексте',
+];
+---
+
+<Layout>
+	<main class="mx-auto max-w-2xl px-6 py-16">
+		<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Commit</h1>
+		<p class="mt-2 text-text-muted">Сохрани изменения в git, чтобы не потерять</p>
+
+		<div class="mt-10">
+			<p class="text-sm text-text-muted mb-3">Примеры хороших сообщений (нажми — вставится):</p>
+			<div class="flex flex-wrap gap-2" id="examples">
+				{examples.map((ex) => (
+					<button type="button" data-example={ex} class="rounded-lg border border-border bg-surface-elevated px-3 py-1.5 text-sm transition-colors hover:border-accent hover:text-accent">
+						{ex}
+					</button>
+				))}
+			</div>
+		</div>
+
+		<form id="commit-form" class="mt-8 space-y-4">
+			<textarea
+				name="message"
+				id="message"
+				rows="3"
+				placeholder="Опишите, что изменили…"
+				class="w-full resize-none rounded-lg border border-border bg-surface-elevated px-4 py-3 text-sm text-text-primary placeholder-text-muted outline-none transition-colors focus:border-accent"
+				maxlength="200"
+				required
+			></textarea>
+			<div class="flex items-center justify-between">
+				<span id="char-count" class="text-xs text-text-muted">0 / 200</span>
+				<button
+					type="submit"
+					class="rounded-lg bg-accent px-6 py-2.5 text-sm text-white transition-all hover:bg-accent/90 active:scale-95 font-retro uppercase tracking-wider"
+				>
+					Commit & Save
+				</button>
+			</div>
+		</form>
+
+		<div id="result" class="mt-6 hidden"></div>
+	</main>
+
+	<script>
+		const form = document.getElementById('commit-form');
+		const message = document.getElementById('message');
+		const result = document.getElementById('result');
+		const charCount = document.getElementById('char-count');
+
+		message?.addEventListener('input', () => {
+			if (charCount) charCount.textContent = `${message.value.length} / 200`;
+		});
+
+		document.querySelectorAll('[data-example]').forEach((btn) => {
+			btn.addEventListener('click', () => {
+				if (message) {
+					message.value = btn.getAttribute('data-example') || '';
+					message.dispatchEvent(new Event('input'));
+				}
+			});
+		});
+
+		form?.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			const msg = message?.value.trim();
+			if (!msg) return;
+
+			const btn = form.querySelector('button[type="submit"]');
+			if (btn) {
+				btn.disabled = true;
+				btn.textContent = 'Committing…';
+			}
+
+			try {
+				const res = await fetch('/api/commit', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ message: msg }),
+				});
+				const data = await res.json();
+
+				if (res.ok) {
+					result!.className = 'mt-6 rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-600 dark:text-green-400';
+					result!.innerHTML = `✓ Коммит создан<br><code class="mt-1 block text-xs opacity-75">${data.output}</code>`;
+					if (message) message.value = '';
+					if (charCount) charCount.textContent = '0 / 200';
+				} else {
+					result!.className = 'mt-6 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400';
+					result!.innerHTML = `✗ Ошибка: ${data.error}`;
+				}
+			} catch {
+				result!.className = 'mt-6 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400';
+				result!.innerHTML = '✗ Ошибка сети';
+			} finally {
+				if (btn) {
+					btn.disabled = false;
+					btn.textContent = 'Commit & Save';
+				}
+				result!.classList.remove('hidden');
+			}
+		});
+	</script>
+</Layout>

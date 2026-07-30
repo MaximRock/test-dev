@@ -1,0 +1,49 @@
+---
+import { createReader } from '@keystatic/core/reader';
+import config from '../../keystatic.config';
+
+const reader = createReader(process.cwd(), config);
+const data = await reader.singletons.process.read();
+
+const steps = data
+	? [
+			{ number: 1, title: data.step1_title, description: data.step1_desc },
+			{ number: 2, title: data.step2_title, description: data.step2_desc },
+			{ number: 3, title: data.step3_title, description: data.step3_desc },
+			{ number: 4, title: data.step4_title, description: data.step4_desc },
+			{ number: 5, title: data.step5_title, description: data.step5_desc },
+		]
+	: [];
+---
+
+<section id="process" class="relative px-6 py-16 sm:py-24">
+	<div class="code-comment absolute left-6 top-6">// process — как мы работаем</div>
+	<div class="mx-auto max-w-4xl">
+		<h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-center">
+			<div class="text-text-muted text-sm font-normal uppercase tracking-widest mb-3">{data?.section_subtitle}</div>
+			{data?.section_title}
+		</h2>
+
+		<p class="mt-4 text-center text-text-muted max-w-lg mx-auto">
+			{data?.intro}
+		</p>
+
+		<div class="mt-16 relative">
+			<div class="absolute left-6 top-0 h-full w-px bg-border md:left-1/2 md:-translate-x-px"></div>
+
+			<div class="space-y-12 md:space-y-16">
+				{steps.map((step) => (
+					<div class="relative flex items-start gap-6 md:flex-row md:items-center md:justify-between md:odd:flex-row-reverse">
+						<div class="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border border-accent bg-surface text-accent font-bold md:absolute md:left-1/2 md:-translate-x-1/2">
+							{step.number}
+						</div>
+						<div class="flex-1 md:w-[calc(50%-3rem)] md:flex-none">
+							<h3 class="text-lg font-semibold">{step.title}</h3>
+							<p class="mt-1 text-sm text-text-muted">{step.description}</p>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+	</div>
+</section>

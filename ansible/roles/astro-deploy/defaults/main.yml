@@ -1,0 +1,4 @@
+---
+app_dir: /var/www/nail-school
+deploy_ssh_public_key: "{{ playbook_dir }}/id_ed25519.pub"
+nodejs_version: "22"

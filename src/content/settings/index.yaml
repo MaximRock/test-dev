@@ -1,0 +1,33 @@
+# Цвета светлой темы
+color_accent: "#D4785C"
+color_surface: "#F5F0E1"
+color_surface_elevated: "#FCF9F0"
+color_text_primary: "#2C2C2C"
+color_text_muted: "#8B7E74"
+color_border: "#D4C9B8"
+
+# Цвета тёмной темы
+dark_color_surface: "#0E0E0E"
+dark_color_surface_elevated: "#1A1A1A"
+dark_color_text_primary: "#E5E5E5"
+dark_color_text_muted: "#6B6B6B"
+dark_color_border: "#2A2A2A"
+
+# Контакты
+email: hello@iraplusmax.ru
+telegram: "#"
+phone: "+7 (999) 123-45-67"
+status_text: Доступны для новых проектов
+vk: "#"
+whatsapp: "#"
+
+# Заголовки секций
+services_subtitle: "Что мы делаем"
+services_title: "Наши услуги"
+portfolio_subtitle: "Избранные проекты"
+portfolio_title: "Наши работы"
+pricing_dev_subtitle: "Прозрачные цены"
+pricing_dev_title: "Стоимость разработки"
+pricing_deploy_subtitle: "Разово, без подписки"
+pricing_deploy_title: "Деплой и сопровождение"
+pricing_recommended_badge: "Рекомендуем"

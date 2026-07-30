@@ -1,0 +1,20 @@
+---
+- name: Удалить default-сайт nginx
+  file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+
+- name: Развернуть конфиг nginx
+  template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/sites-available/nail-school
+    owner: root
+    group: root
+    mode: 0644
+  notify: reload nginx
+
+- name: Включить сайт nail-school
+  file:
+    src: /etc/nginx/sites-available/nail-school
+    dest: /etc/nginx/sites-enabled/nail-school
+    state: link

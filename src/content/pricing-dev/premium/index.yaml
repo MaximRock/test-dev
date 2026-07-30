@@ -1,0 +1,7 @@
+name: Premium
+subtitle: Крупный проект
+price: 45 000 ₽
+features: "От 6 страниц\nАдаптивная вёрстка\nSEO-база\nФорма обратной связи\nАдминка для контента\nБлог / новости\nSSL + деплой\nБезлимит правок 30 дней"
+is_recommended: false
+cta_text: Выбрать
+order: 3

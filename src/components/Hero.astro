@@ -1,0 +1,63 @@
+---
+import { createReader } from '@keystatic/core/reader';
+import config from '../../keystatic.config';
+import HeroIntro from './HeroIntro.astro';
+
+const reader = createReader(process.cwd(), config);
+const hero = await reader.singletons.hero.read();
+---
+
+<section id="hero" class="relative flex min-h-screen items-start justify-start pt-4 pb-20 overflow-hidden px-6">
+<!-- 	<HeroIntro /> -->
+	<div class="tag-angle absolute left-6 top-4 max-xl:hidden">&lt;hero&gt;</div>
+	<div id="hero-content" class="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center justify-center gap-16 xl:flex-row xl:text-left">
+		<div class="flex-1 text-center md:text-left">
+			<div class="tag-angle mb-2 xl:hidden text-left">&lt;hero&gt;</div>
+			<h1 class="font-hand text-3xl leading-relaxed sm:text-4xl lg:text-5xl" set:html={hero?.heading} />
+
+			<p
+				id="typing-text"
+				class="mt-6 max-w-2xl mx-auto text-lg text-text-muted sm:text-xl md:mx-0"
+			>
+				{hero?.subtitle}
+			</p>
+
+			<div class="mt-10 flex flex-wrap items-center gap-4 justify-center md:justify-start">
+				<a
+					href={hero?.cta_primary_href}
+					class="btn-magnetic btn-bracket rounded-lg bg-accent px-8 py-3 text-sm text-white transition-all hover:bg-accent/90 active:scale-95 font-retro uppercase tracking-wider"
+				>
+					{hero?.cta_primary}
+				</a>
+				<a
+					href={hero?.cta_secondary_href}
+					class="btn-magnetic btn-bracket rounded-lg border border-border px-8 py-3 text-sm transition-all hover:bg-black/5 bg-surface dark:bg-surface-elevated dark:hover:bg-white/5 active:scale-95 font-retro uppercase tracking-wider"
+				>
+					{hero?.cta_secondary}
+				</a>
+			</div>
+		</div>
+
+		<div class="flex flex-col items-center gap-2 w-full xl:w-auto">
+			<p class="font-hand text-2xl text-text-muted/70 text-center leading-relaxed">
+				Превращаем вашу реальность в код —<br>
+				<span class="text-accent">Шаг к новым горизонтам.</span>
+			</p>
+			<div class="code-card w-full max-w-md max-sm:max-w-[90vw]">
+				<div class="code-card-header">
+					<span class="font-retro text-xs text-text-muted">$</span>
+					<span class="code-card-filename">/dev-site/index.html</span>
+				</div>
+				<div class="code-card-body">
+					<pre><code id="code-typing"></code></pre>
+				</div>
+			</div>
+		</div>
+
+		<div class="tag-angle mt-4 xl:hidden w-full text-right">&lt;/hero&gt;</div>
+	</div>
+
+	<div class="tag-angle absolute bottom-6 right-6 max-xl:hidden">&lt;/hero&gt;</div>
+
+	<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-accent/10 blur-3xl rounded-full pointer-events-none"></div>
+</section>

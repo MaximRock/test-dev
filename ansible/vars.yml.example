@@ -1,0 +1,4 @@
+# Скопируй в vars.yml и заполни свои значения
+target_ip: "185.123.45.67"
+domain_name: "example.ru"
+ssl_email: "admin@example.ru"

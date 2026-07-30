@@ -1,0 +1,67 @@
+---
+- name: Deploy Astro сайт
+  hosts: localhost
+  gather_facts: no
+  vars:
+    target_ip: ""
+    domain_name: ""
+    ssl_email: ""
+
+  tasks:
+    - name: Загрузить ansible/vars.yml (если существует)
+      include_vars: vars.yml
+      ignore_errors: yes
+
+    - name: Запросить IP-адрес
+      pause:
+        prompt: "Введите IP-адрес сервера"
+      when: target_ip | length == 0
+      register: _ip
+
+    - name: Запросить доменное имя
+      pause:
+        prompt: "Введите доменное имя (например, nailschool.ru)"
+      when: domain_name | length == 0
+      register: _domain
+
+    - name: Запросить email для Let's Encrypt
+      pause:
+        prompt: "Введите email для Let's Encrypt"
+      when: ssl_email | length == 0
+      register: _email
+
+    - name: Установить переменные из prompt
+      set_fact:
+        target_ip: "{{ _ip.user_input | default(target_ip) }}"
+        domain_name: "{{ _domain.user_input | default(domain_name) }}"
+        ssl_email: "{{ _email.user_input | default(ssl_email) }}"
+
+    - name: Проверить формат IP-адреса
+      assert:
+        that: target_ip is match('^\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}$')
+        fail_msg: "Неверный формат IP-адреса"
+
+    - name: Проверить доменное имя
+      assert:
+        that: domain_name | length > 0
+        fail_msg: "Доменное имя не может быть пустым"
+
+    - name: Проверить email
+      assert:
+        that: ssl_email | length > 0
+        fail_msg: "Email не может быть пустым"
+
+    - name: Добавить сервер в инвентарь
+      add_host:
+        name: "{{ target_ip }}"
+        groups: target
+        ansible_user: root
+        domain_name: "{{ domain_name }}"
+        ssl_email: "{{ ssl_email }}"
+
+- name: Настроить сервер и задеплоить приложение
+  hosts: target
+  become: yes
+  gather_facts: yes
+  roles:
+    - astro-deploy

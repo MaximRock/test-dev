@@ -1,0 +1,5 @@
+name: Deploy Full
+subtitle: Сервер под ключ
+features: "Перенос на сервер\nSSL-сертификат\nНастройка домена / DNS\nCI/CD (git push → автодеплой)\nМониторинг полный\nСвой сервер под ключ"
+cta_text: Заказать
+order: 3

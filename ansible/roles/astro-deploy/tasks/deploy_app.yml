@@ -1,0 +1,20 @@
+---
+- name: Синхронизировать dist/ на сервер
+  synchronize:
+    src: "{{ playbook_dir }}/../dist/"
+    dest: "{{ app_dir }}/dist/"
+    delete: yes
+    owner: no
+    group: no
+    rsync_opts:
+      - "--chown=deploy:www-data"
+      - "--chmod=D750,F640"
+  register: sync_result
+
+- name: Установить права на директорию приложения
+  file:
+    path: "{{ app_dir }}"
+    owner: deploy
+    group: www-data
+    mode: 0755
+    recurse: yes

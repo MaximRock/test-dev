@@ -1,0 +1,5 @@
+name: Deploy Pro
+subtitle: Полный деплой + CI/CD
+features: "Перенос на сервер\nSSL-сертификат\nНастройка домена / DNS\nCI/CD (git push → автодеплой)\nМониторинг uptime"
+cta_text: Заказать
+order: 2

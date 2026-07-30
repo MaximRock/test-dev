@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════
+   Тема сайта — цвета, шрифты, отступы
+   Всё через CSS-переменные: меняешь тут —
+   меняется везде на сайте.
+   ═══════════════════════════════════════ */
+@theme {
+  /* ─── Основная палитра (светлая тема — по умолчанию) ─── */
+  --color-surface: #F5F0E1;        /* Светлый бежевый фон */
+  --color-surface-elevated: #FCF9F0; /* Чуть светлее для карточек */
+  --color-text-primary: #2C2C2C;   /* Основной текст (тёмный) */
+  --color-text-muted: #8B7E74;     /* Приглушённый текст */
+  --color-accent: #D4785C;         /* Акцент — терракотовый */
+  --color-border: #D4C9B8;         /* Тонкие рамки */
+
+  /* ─── Шрифты ─── */
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: "Clash Display", Inter, sans-serif;
+  --font-retro: "VT323", monospace;
+  --font-hand: "Caveat", cursive;
+}
+
+/* ─── Цвет линий клетки (терракот, слабый) ─── */
+:root {
+  --grid-line: rgba(212, 120, 92, 0.1);
+}
+
+/* ═══════════════════════════════════════
+   Тёмная тема — через класс .dark на <html>
+   Переопределяет CSS-переменные, созданные @theme
+   ═══════════════════════════════════════ */
+.dark {
+  --color-surface: #0E0E0E;
+  --color-surface-elevated: #1A1A1A;
+  --color-text-primary: #E5E5E5;
+  --color-text-muted: #6B6B6B;
+  --color-accent: #D4785C;
+  --color-border: #2A2A2A;
+  --grid-line: rgba(245, 240, 225, 0.12);
+}
+
+/* ═══════════════════════════════════════
+   Глобальные стили для html/body
+   ═══════════════════════════════════════ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+
+  /* Тетрадная клетка 20×20px */
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ═══════════════════════════════════════
+   Анимации
+   ═══════════════════════════════════════ */
+
+/* fade-in — плавное появление секций */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Анимация скобок на кнопках — раздвигаются при наведении */
+.btn-bracket::before {
+  content: "[";
+  display: inline-block;
+  transition: transform 0.25s ease, margin-right 0.25s ease;
+  margin-right: 4px; /* отступ от скобки до текста */
+}
+
+.btn-bracket::after {
+  content: "]";
+  display: inline-block;
+  transition: transform 0.25s ease, margin-left 0.25s ease;
+  margin-left: 4px;  /* отступ от текста до скобки */
+}
+
+.btn-bracket:hover::before {
+  transform: translateX(-2px);
+  margin-right: 6px; /* +2px — скобка уезжает влево */
+}
+
+.btn-bracket:hover::after {
+  transform: translateX(2px);
+  margin-left: 6px;  /* +2px — скобка уезжает вправо */
+}
+
+/* ═══════════════════════════════════════
+   Эффект "кода" — для всего сайта
+   ═══════════════════════════════════════ */
+
+/* ─── Blinking cursor (терминальный курсор) ─── */
+.cursor-blink::after {
+  content: "▊";
+  animation: blink 1s step-end infinite;
+  font-family: "VT323", monospace;
+  color: var(--color-accent);
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ─── Code-comment — мелкая подпись секции как // comment ─── */
+.code-comment {
+  font-family: "VT323", monospace;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  opacity: 0.5;
+  user-select: none;
+  transition: opacity 0.3s;
+}
+
+section:hover .code-comment {
+  opacity: 0.7;
+}
+
+/* ─── Tech border — рамка в стиле кода ─── */
+.tech-border {
+  position: relative;
+  border: 2px solid var(--color-border);
+  border-radius: 0.75rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.tech-border:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+/* ─── Угловые скобки на Hero как <body> ─── */
+.tag-angle {
+  font-family: "VT323", monospace;
+  font-size: 1rem;
+  color: var(--color-accent);
+  opacity: 0.7;
+  user-select: none;
+  letter-spacing: -0.5px;
+}
+
+/* ─── Code card — окошко редактора с анимацией набора кода ─── */
+.code-card {
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--color-surface-elevated);
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.dark .code-card {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.code-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.code-card-filename {
+  font-family: var(--font-retro);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.code-card-body {
+  height: 340px;
+  overflow: hidden;
+  padding: 1rem 1.25rem;
+}
+
+.code-card-body pre {
+  margin: 0;
+}
+
+.code-card-body code {
+  display: block;
+  white-space: pre;
+}
+
+/* scroll-margin — запас для sticky-шапки при скролле к якорям */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* fadeIn — появление Hero после интро */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

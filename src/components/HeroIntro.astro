@@ -1,0 +1,178 @@
+---
+// HeroIntro.astro — прелоадер «скетч → код → сайт»
+// 4 фазы: ч/б эскиз сайта → цветной эскиз → код → готовый сайт
+const codeText = `  // ─── Ира + Макс — студия дизайна и разработки ───
+
+  const team = {
+    design:  "Ира",
+    code:    "Макс",
+    process: "без подрядчиков"
+  };
+
+  function createProject(idea) {
+    const design  = sketch(idea);
+    const layout  = wireframe(design);
+    const code    = develop(layout);
+    return deploy(code);
+  }
+
+  function deploy(site) {
+    console.log("запуск →", site.url);
+    return {
+      status:  "online",
+      team:    team,
+      result:  "дизайн + код = готовый сайт"
+    };
+  }
+
+  const result = createProject(
+    "шаг к новым горизонтам"
+  );
+  // → Всё работает.`;
+---
+
+<div
+  id="hero-intro"
+  class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-surface -translate-y-80"
+>
+  <div class="grid place-items-center">
+    <!-- Слой 1: Ч/Б эскиз сайта (от руки) -->
+    <div
+      id="hi-sketch-bw"
+      class="transition-all duration-1000 ease-out col-start-1 row-start-1 mt-50"
+      style="opacity: 1; filter: grayscale(1);"
+  >
+    <svg viewBox="0 0 420 420" class="w-[24rem] md:w-[36rem] h-auto" fill="none" stroke="#7A6E65" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <filter id="handdrawn-bw" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <g filter="url(#handdrawn-bw)">
+        <!-- Окно браузера -->
+        <path d="M 40 38 C 38 38 36 40 36 44 L 36 382 C 36 386 40 388 44 388 L 376 388 C 380 388 384 386 384 382 L 384 44 C 384 40 382 38 378 38 Z" />
+        <!-- Шапка браузера -->
+        <path d="M 36 72 L 384 72" stroke-width="1.5" opacity="0.6" />
+        <!-- Кнопки окна -->
+        <circle cx="60" cy="55" r="5" stroke-width="1.5" opacity="0.7" />
+        <circle cx="82" cy="55" r="5" stroke-width="1.5" opacity="0.7" />
+        <circle cx="104" cy="55" r="5" stroke-width="1.5" opacity="0.7" />
+        <!-- Адресная строка -->
+        <path d="M 130 48 C 128 48 126 50 126 54 L 126 62 C 126 66 128 68 132 68 L 350 68 C 354 68 356 66 356 62 L 356 54 C 356 50 354 48 350 48 Z" stroke-width="1.4" opacity="0.55" />
+
+        <!-- Логотип в шапке сайта -->
+        <path d="M 70 102 L 90 102" stroke-width="2.5" />
+        <path d="M 70 116 L 120 116" stroke-width="1.6" opacity="0.6" />
+
+        <!-- Меню -->
+        <path d="M 260 108 L 310 108" stroke-width="1.5" opacity="0.55" />
+        <path d="M 320 108 L 360 108" stroke-width="1.5" opacity="0.55" />
+
+        <!-- Hero-блок -->
+        <path d="M 70 150 C 68 150 66 152 66 156 L 66 210 C 66 214 68 216 72 216 L 348 216 C 352 216 354 214 354 210 L 354 156 C 354 152 352 150 348 150 Z" fill="currentColor" fill-opacity="0.04" />
+        <!-- Заголовок в Hero -->
+        <path d="M 96 178 L 240 178" stroke-width="2.8" />
+        <path d="M 96 196 L 190 196" stroke-width="1.8" opacity="0.6" />
+
+        <!-- Кнопка в Hero -->
+        <path d="M 96 230 C 94 230 92 232 92 236 L 92 250 C 92 254 94 256 98 256 L 170 256 C 174 256 176 254 176 250 L 176 236 C 176 232 174 230 170 230 Z" fill="currentColor" fill-opacity="0.08" stroke-width="1.5" />
+
+        <!-- Карточки контента -->
+        <path d="M 70 286 C 68 286 66 288 66 292 L 66 360 C 66 364 68 366 72 366 L 190 366 C 194 366 196 364 196 360 L 196 292 C 196 288 194 286 190 286 Z" fill="currentColor" fill-opacity="0.03" />
+        <path d="M 90 314 L 170 314" stroke-width="1.8" />
+        <path d="M 90 332 L 175 332" stroke-width="1.3" opacity="0.5" />
+        <path d="M 90 348 L 160 348" stroke-width="1.3" opacity="0.5" />
+
+        <path d="M 230 286 C 228 286 226 288 226 292 L 226 360 C 226 364 228 366 232 366 L 350 366 C 354 366 356 364 356 360 L 356 292 C 356 288 354 286 350 286 Z" fill="currentColor" fill-opacity="0.03" />
+        <path d="M 250 314 L 330 314" stroke-width="1.8" />
+        <path d="M 250 332 L 335 332" stroke-width="1.3" opacity="0.5" />
+        <path d="M 250 348 L 320 348" stroke-width="1.3" opacity="0.5" />
+
+        <!-- Декоративные элементы от руки -->
+        <path d="M 120 80 C 118 80 116 82 116 86 L 116 94 C 116 98 118 100 122 100 L 150 100 C 154 100 156 98 156 94 L 156 86 C 156 82 154 80 150 80 Z" stroke-width="1.2" opacity="0.35" />
+        <path d="M 200 82 L 220 82" stroke-width="1.2" opacity="0.35" />
+        <path d="M 200 92 L 230 92" stroke-width="1.2" opacity="0.35" />
+
+        <!-- Стрелки/пометки как в скетчбуке -->
+        <path d="M 40 290 Q 30 310 45 330" stroke-width="1.2" opacity="0.35" stroke-dasharray="3 4" />
+        <path d="M 375 130 Q 390 150 380 170" stroke-width="1.2" opacity="0.3" stroke-dasharray="3 4" />
+        <path d="M 30 120 L 42 110 M 36 125 L 48 115" stroke-width="1" opacity="0.25" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Слой 2: Цветной эскиз сайта -->
+  <div
+    id="hi-sketch-color"
+    class="transition-all duration-1000 ease-out text-accent col-start-1 row-start-1 mt-50"
+    style="opacity: 0;"
+  >
+    <svg viewBox="0 0 420 420" class="w-[24rem] md:w-[36rem] h-auto" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <filter id="handdrawn-color" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <g filter="url(#handdrawn-color)">
+        <!-- Окно браузера -->
+        <path d="M 40 38 C 38 38 36 40 36 44 L 36 382 C 36 386 40 388 44 388 L 376 388 C 380 388 384 386 384 382 L 384 44 C 384 40 382 38 378 38 Z" />
+        <!-- Шапка браузера -->
+        <path d="M 36 72 L 384 72" stroke-width="1.5" opacity="0.6" />
+        <!-- Кнопки окна -->
+        <circle cx="60" cy="55" r="5" stroke-width="1.5" opacity="0.7" />
+        <circle cx="82" cy="55" r="5" stroke-width="1.5" opacity="0.7" />
+        <circle cx="104" cy="55" r="5" stroke-width="1.5" opacity="0.7" />
+        <!-- Адресная строка -->
+        <path d="M 130 48 C 128 48 126 50 126 54 L 126 62 C 126 66 128 68 132 68 L 350 68 C 354 68 356 66 356 62 L 356 54 C 356 50 354 48 350 48 Z" stroke-width="1.4" opacity="0.55" />
+
+        <!-- Логотип в шапке сайта -->
+        <path d="M 70 102 L 90 102" stroke-width="2.5" />
+        <path d="M 70 116 L 120 116" stroke-width="1.6" opacity="0.6" />
+
+        <!-- Меню -->
+        <path d="M 260 108 L 310 108" stroke-width="1.5" opacity="0.55" />
+        <path d="M 320 108 L 360 108" stroke-width="1.5" opacity="0.55" />
+
+        <!-- Hero-блок с цветным акцентом -->
+        <path d="M 70 150 C 68 150 66 152 66 156 L 66 210 C 66 214 68 216 72 216 L 348 216 C 352 216 354 214 354 210 L 354 156 C 354 152 352 150 348 150 Z" fill="currentColor" fill-opacity="0.08" />
+        <!-- Заголовок в Hero -->
+        <path d="M 96 178 L 240 178" stroke-width="2.8" />
+        <path d="M 96 196 L 190 196" stroke-width="1.8" opacity="0.6" />
+
+        <!-- Кнопка в Hero -->
+        <path d="M 96 230 C 94 230 92 232 92 236 L 92 250 C 92 254 94 256 98 256 L 170 256 C 174 256 176 254 176 250 L 176 236 C 176 232 174 230 170 230 Z" fill="currentColor" fill-opacity="0.18" stroke-width="1.5" />
+
+        <!-- Карточки контента -->
+        <path d="M 70 286 C 68 286 66 288 66 292 L 66 360 C 66 364 68 366 72 366 L 190 366 C 194 366 196 364 196 360 L 196 292 C 196 288 194 286 190 286 Z" fill="currentColor" fill-opacity="0.04" />
+        <path d="M 90 314 L 170 314" stroke-width="1.8" />
+        <path d="M 90 332 L 175 332" stroke-width="1.3" opacity="0.5" />
+        <path d="M 90 348 L 160 348" stroke-width="1.3" opacity="0.5" />
+
+        <path d="M 230 286 C 228 286 226 288 226 292 L 226 360 C 226 364 228 366 232 366 L 350 366 C 354 366 356 364 356 360 L 356 292 C 356 288 354 286 350 286 Z" fill="currentColor" fill-opacity="0.04" />
+        <path d="M 250 314 L 330 314" stroke-width="1.8" />
+        <path d="M 250 332 L 335 332" stroke-width="1.3" opacity="0.5" />
+        <path d="M 250 348 L 320 348" stroke-width="1.3" opacity="0.5" />
+
+        <!-- Декоративные элементы от руки -->
+        <path d="M 120 80 C 118 80 116 82 116 86 L 116 94 C 116 98 118 100 122 100 L 150 100 C 154 100 156 98 156 94 L 156 86 C 156 82 154 80 150 80 Z" stroke-width="1.2" opacity="0.35" />
+        <path d="M 200 82 L 220 82" stroke-width="1.2" opacity="0.35" />
+        <path d="M 200 92 L 230 92" stroke-width="1.2" opacity="0.35" />
+
+        <!-- Стрелки/пометки как в скетчбуке -->
+        <path d="M 40 290 Q 30 310 45 330" stroke-width="1.2" opacity="0.35" stroke-dasharray="3 4" />
+        <path d="M 375 130 Q 390 150 380 170" stroke-width="1.2" opacity="0.3" stroke-dasharray="3 4" />
+        <path d="M 30 120 L 42 110 M 36 125 L 48 115" stroke-width="1" opacity="0.25" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Слой 3: Код -->
+  <pre
+    id="hi-code"
+    class="font-mono text-xs md:text-sm leading-relaxed text-left transition-all duration-800 text-text-muted col-start-1 row-start-1"
+    style="opacity: 0; max-width: 24rem;"
+  ><code set:text={codeText}></code></pre>
+  </div>
+</div>

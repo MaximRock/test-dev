@@ -1,0 +1,57 @@
+---
+import { createReader } from '@keystatic/core/reader';
+import config from '../../keystatic.config';
+
+const reader = createReader(process.cwd(), config);
+const settings = await reader.singletons.settings.read();
+const cta = await reader.singletons.cta.read();
+---
+
+<section id="cta" class="relative border-t border-border px-6 py-16 sm:py-24">
+	<div class="code-comment absolute left-6 top-6">// cta — давайте обсудим</div>
+	<div class="mx-auto max-w-4xl text-center">
+		<h2 class="text-3xl font-bold tracking-tight sm:text-5xl">
+			{cta?.heading ?? 'Есть идея?'}
+			<br />
+			<span class="text-accent">{cta?.heading_accent ?? 'Давайте её реализуем'}</span>
+		</h2>
+
+		<p class="mt-4 text-text-muted">
+			{cta?.description ?? 'Напишите нам — обсудим проект, прикинем сроки и стоимость'}
+		</p>
+
+		<form class="tech-border mt-10 mx-auto max-w-md space-y-4 p-6" action="#" method="POST">
+			<input
+				type="text"
+				placeholder={cta?.name_placeholder ?? 'Ваше имя'}
+				required
+				class="w-full rounded-lg border border-border bg-surface-elevated px-4 py-3 text-sm text-text-primary placeholder-text-muted outline-none transition-colors focus:border-accent"
+			/>
+			<input
+				type="email"
+				placeholder={cta?.contact_placeholder ?? 'Email или Telegram'}
+				required
+				class="w-full rounded-lg border border-border bg-surface-elevated px-4 py-3 text-sm text-text-primary placeholder-text-muted outline-none transition-colors focus:border-accent"
+			/>
+			<textarea
+				placeholder={cta?.message_placeholder ?? 'Расскажите о проекте'}
+				rows="4"
+				class="w-full resize-none rounded-lg border border-border bg-surface-elevated px-4 py-3 text-sm text-text-primary placeholder-text-muted outline-none transition-colors focus:border-accent"
+			></textarea>
+			<button
+				type="submit"
+				class="btn-magnetic btn-bracket w-full rounded-lg bg-accent px-8 py-3 text-sm text-white transition-all hover:bg-accent/90 active:scale-95 font-retro uppercase tracking-wider"
+			>
+				{cta?.button_text ?? 'Отправить'}
+			</button>
+		</form>
+
+		<div class="mt-8 flex items-center justify-center gap-6 text-sm text-text-muted">
+			<a href={`mailto:${settings?.email}`} class="transition-colors hover:text-accent">
+				{settings?.email}
+			</a>
+			<span class="text-border">|</span>
+			<a href={settings?.telegram} class="transition-colors hover:text-accent">Telegram</a>
+		</div>
+	</div>
+</section>

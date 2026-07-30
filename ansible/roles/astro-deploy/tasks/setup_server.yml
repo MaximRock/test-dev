@@ -1,0 +1,70 @@
+---
+- name: Установить зависимости (apt)
+  apt:
+    name:
+      - gnupg
+      - ca-certificates
+      - curl
+      - git
+      - rsync
+      - nginx
+    state: present
+    update_cache: yes
+
+- name: Добавить репозиторий NodeSource
+  block:
+    - name: Скачать NodeSource setup-скрипт
+      get_url:
+        url: "https://deb.nodesource.com/setup_{{ nodejs_version }}.x"
+        dest: /tmp/nodesource_setup.sh
+        mode: 0700
+
+    - name: Запустить NodeSource setup-скрипт
+      command: /tmp/nodesource_setup.sh
+      args:
+        creates: /etc/apt/sources.list.d/nodesource.list
+
+    - name: Установить Node.js
+      apt:
+        name: nodejs
+        state: present
+        update_cache: yes
+  when: ansible_facts.os_family == "Debian"
+
+- name: Установить certbot (snap на Ubuntu)
+  when: ansible_facts.distribution == "Ubuntu"
+  block:
+    - name: Установить snapd
+      apt:
+        name: snapd
+        state: present
+
+    - name: Обновить snap core
+      shell: snap install core && snap refresh core
+      changed_when: false
+
+    - name: Установить certbot через snap
+      community.general.snap:
+        name: certbot
+        classic: yes
+        state: present
+
+    - name: Создать симлинк для certbot
+      file:
+        src: /snap/bin/certbot
+        dest: /usr/bin/certbot
+        state: link
+
+- name: Установить certbot (apt на Debian)
+  when: ansible_facts.distribution == "Debian"
+  apt:
+    name: certbot
+    state: present
+
+- name: Создать директорию приложения
+  file:
+    path: "{{ app_dir }}"
+    state: directory
+    owner: deploy
+    group: www-data
+    mode: 0755

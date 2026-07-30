@@ -1,0 +1,67 @@
+---
+import { createReader } from '@keystatic/core/reader';
+import config from '../../keystatic.config';
+import '../styles/global.css';
+
+const reader = createReader(process.cwd(), config);
+const colors = await reader.singletons.settings.read();
+const cssVars = `
+:root {
+	--color-accent: ${colors?.color_accent ?? '#D4785C'};
+	--color-surface: ${colors?.color_surface ?? '#F5F0E1'};
+	--color-surface-elevated: ${colors?.color_surface_elevated ?? '#FCF9F0'};
+	--color-text-primary: ${colors?.color_text_primary ?? '#2C2C2C'};
+	--color-text-muted: ${colors?.color_text_muted ?? '#8B7E74'};
+	--color-border: ${colors?.color_border ?? '#D4C9B8'};
+}
+.dark {
+	--color-accent: ${colors?.color_accent ?? '#D4785C'};
+	--color-surface: ${colors?.dark_color_surface ?? '#0E0E0E'};
+	--color-surface-elevated: ${colors?.dark_color_surface_elevated ?? '#1A1A1A'};
+	--color-text-primary: ${colors?.dark_color_text_primary ?? '#E5E5E5'};
+	--color-text-muted: ${colors?.dark_color_text_muted ?? '#6B6B6B'};
+	--color-border: ${colors?.dark_color_border ?? '#2A2A2A'};
+}
+`;
+---
+
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<link rel="icon" type="image/png" href="/logo.png" />
+		<link rel="icon" href="/favicon.ico" />
+
+		<script>
+			if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+				document.documentElement.classList.add('dark');
+			}
+		</script>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap&family=Caveat:wght@400..700&display=swap" rel="stylesheet" />
+
+		<title>Ира + Макс — создаём сайты, которые работают</title>
+		<meta name="description" content="Ира и Макс — дуэт дизайнера и разработчика. Создаём современные сайты под ключ: лендинги, корпоративные сайты, редизайн." />
+		<meta name="keywords" content="разработка сайтов, дизайн сайтов, лендинг под ключ, создание сайтов, дуэт дизайнер разработчик" />
+		<meta name="author" content="Ира + Макс" />
+		<meta name="robots" content="index, follow" />
+
+		<meta property="og:title" content="Ира + Макс — создаём сайты, которые работают" />
+		<meta property="og:description" content="Дуэт дизайнера и разработчика. Закрываем весь цикл создания сайта без подрядчиков." />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://ira-plus-max.ru" />
+		<meta property="og:image" content="/logo.png" />
+
+		<style is:inline set:html={cssVars} />
+	</head>
+	<body>
+		<slot />
+		<script>
+			import '../scripts/animations.js';
+		</script>
+	</body>
+</html>
